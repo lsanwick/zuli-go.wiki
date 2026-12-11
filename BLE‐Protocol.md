@@ -12,10 +12,12 @@ This document was migrated verbatim from `docs/protocol.md` in the original
 `lsanwick/zuli` repository, where it was written alongside the probing
 sessions and tooling:
 
-- **Probing tooling**: `tools/probe_*.py` (Python, [bleak](https://github.com/hbldh/bleak))
-  in the `lsanwick/zuli` repository — not vendored into this repo.
+- **Probing tooling**: `probe_*.py` (Python, [bleak](https://github.com/hbldh/bleak))
+  — originally in `tools/` in the `lsanwick/zuli` repository, now vendored
+  into this repo under [`probe/`](https://github.com/lsanwick/zuli-go/tree/main/probe).
 - **Raw session evidence**: `probe_results/<timestamp>-<name>/*.jsonl` in
-  that repository — append-only JSONL logs of every request/response.
+  the `lsanwick/zuli` repository — append-only JSONL logs of every
+  request/response.
 - **Prior art**: [byerlyb20/zuli](https://github.com/byerlyb20/zuli)
   reconstructed the protocol from the Android app; see §6 for what was
   cross-checked against it.
@@ -203,18 +205,23 @@ commands `0x21` INFO / `0x22` ACCUM / `0x23` LATCH / `0x24` LATCH_RESET_ALL,
 `0x7f` BATCH, and its `0x20` decode (irms/power/power-factor/voltage). Our
 probes confirmed the current/power fields and the volatile tail.
 
-## 6. Probe tooling (source repository)
+## 6. Probe tooling
 
-The probing scripts live in the original `lsanwick/zuli` repository under
-`tools/` (they were written for Python/bleak before the Go implementation
-existed):
+The probing scripts are vendored into this repository under
+[`probe/`](https://github.com/lsanwick/zuli-go/tree/main/probe) (they were
+originally written for Python/bleak in `tools/` of the `lsanwick/zuli`
+repository, before the Go implementation existed; see `probe/README.md`
+for setup and safety notes):
 
-- `tools/probe_common.py` — connection helpers, session logging.
-- `tools/probe_scan.py`, `tools/probe_gatt.py` — discovery and GATT enumeration.
-- `tools/probe_send.py` — send an explicit raw packet, log the response.
-- `tools/probe_sweep.py` — opcode sweep (destructive commands excluded by default).
-- `tools/probe_gaps.py`, `probe_gaps2.py`, `probe_gaps3.py`, `probe_gaps4.py` —
+- `probe/probe_common.py` — connection helpers, session logging.
+- `probe/probe_scan.py`, `probe/probe_gatt.py` — discovery and GATT enumeration.
+- `probe/probe_send.py` — send an explicit raw packet, log the response.
+- `probe/probe_sweep.py` — opcode sweep (destructive commands excluded by default).
+- `probe/probe_gaps.py`, `probe_gaps2.py`, `probe_gaps3.py`, `probe_gaps4.py` —
   experiment batteries (gaps2 order: baseline, statecorr, removelens, infotrail,
   attr, sched_enable, cmd3a, advcorr, writeonly2 — writeonly2 always last).
-- `tools/probe_deep.py`, `tools/probe_params.py` — deep sessions and parameter scans.
-- Sessions live in `probe_results/<timestamp>-<name>/*.jsonl` in that repository.
+- `probe/probe_deep.py`, `probe/probe_params.py` — deep sessions and parameter scans.
+- `probe/fit_infotail.py`, `probe/fit_infotail2.py`, `probe/lin_test.py` —
+  offline brute-force analysis of the schedule-info tail hash (§5).
+- Sessions live in `probe_results/<timestamp>-<name>/*.jsonl` in the
+  original repository.
