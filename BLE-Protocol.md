@@ -15,9 +15,9 @@ sessions and tooling:
 - **Probing tooling**: `probe_*.py` (Python, [bleak](https://github.com/hbldh/bleak))
   — originally in `tools/` in the `lsanwick/zuli` repository, now vendored
   into this repo under [`probe/`](https://github.com/lsanwick/zuli-go/tree/main/probe).
-- **Raw session evidence**: `probe_results/<timestamp>-<name>/*.jsonl` in
-  the `lsanwick/zuli` repository — append-only JSONL logs of every
-  request/response.
+- **Raw session evidence**: `probe_results/<timestamp>-<name>/*.jsonl` —
+  append-only JSONL logs of every request/response, vendored in this repo
+  under [`probe_results/`](https://github.com/lsanwick/zuli-go/tree/main/probe_results).
 - **Prior art**: [byerlyb20/zuli](https://github.com/byerlyb20/zuli)
   reconstructed the protocol from the Android app; see §6 for what was
   cross-checked against it.
@@ -223,5 +223,5 @@ for setup and safety notes):
 - `probe/probe_deep.py`, `probe/probe_params.py` — deep sessions and parameter scans.
 - `probe/fit_infotail.py`, `probe/fit_infotail2.py`, `probe/lin_test.py` —
   offline brute-force analysis of the schedule-info tail hash (§5).
-- Sessions live in `probe_results/<timestamp>-<name>/*.jsonl` in the
-  original repository.
+- Sessions live in `probe_results/<timestamp>-<name>/*.jsonl`, vendored in
+  this repo (see the link above).
